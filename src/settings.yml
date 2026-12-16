@@ -8,5 +8,5 @@ framework_version: latest
 polling_url: ''
 polling_headers: ''
 name: F1 Season Countdown
-description: Countdown to the start of the 2027 Formula 1 season and pre-season testing.
+description: F1 2027 season countdown
 refresh_interval: 60
