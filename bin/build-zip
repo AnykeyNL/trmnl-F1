@@ -1,0 +1,9 @@
+#!/bin/sh
+# Builds dist/f1-countdown.zip, which you can import on trmnl.com
+# (Plugins > Private Plugin > Import).
+set -e
+cd "$(dirname "$0")/.."
+mkdir -p dist
+rm -f dist/f1-countdown.zip
+(cd src && zip -q ../dist/f1-countdown.zip settings.yml shared.liquid full.liquid half_horizontal.liquid half_vertical.liquid quadrant.liquid)
+echo "Wrote dist/f1-countdown.zip"

@@ -1,0 +1,65 @@
+{%- comment -%}
+  F1-style season countdown for TRMNL. Everything is worked out in Liquid at render time,
+  so the plugin needs no data feed. Change the two dates below to reuse it next year.
+  Dates are midnight in the time zone set on your TRMNL account.
+{%- endcomment -%}
+{%- assign season_date  = "2027-03-06" -%}
+{%- assign season_label = "SEASON 2027" -%}
+{%- assign test_date    = "2027-02-11" -%}
+{%- assign test_label   = "PRE-SEASON TESTING 1" -%}
+
+{%- assign now = trmnl.system.timestamp_utc | plus: 0 -%}
+{%- assign off = trmnl.user.utc_offset | plus: 0 -%}
+{%- assign season_at = season_date | append: "T00:00:00+00:00" | date: "%s" | plus: 0 | minus: off -%}
+{%- assign test_at   = test_date   | append: "T00:00:00+00:00" | date: "%s" | plus: 0 | minus: off -%}
+
+{%- assign s_left = season_at | minus: now -%}
+{%- if s_left < 0 -%}{%- assign s_left = 0 -%}{%- endif -%}
+{%- assign s_days  = s_left | divided_by: 86400 -%}
+{%- assign s_hours = s_left | modulo: 86400 | divided_by: 3600 -%}
+{%- assign s_mins  = s_left | modulo: 3600 | divided_by: 60 -%}
+
+{%- assign t_left = test_at | minus: now -%}
+{%- if t_left < 0 -%}{%- assign t_left = 0 -%}{%- endif -%}
+{%- assign t_days  = t_left | divided_by: 86400 -%}
+{%- assign t_hours = t_left | modulo: 86400 | divided_by: 3600 -%}
+
+{%- comment -%} Start lights: one more lights up every 20 days; all five in the last 20 days. {%- endcomment -%}
+{%- assign lit = s_days | divided_by: 20 -%}
+{%- assign lit = 5 | minus: lit -%}
+{%- if lit < 1 -%}{%- assign lit = 1 -%}{%- endif -%}
+{%- if lit > 5 -%}{%- assign lit = 5 -%}{%- endif -%}
+
+{%- assign local_now = now | plus: off -%}
+{%- assign updated = local_now | date: "%-d %b %H:%M" -%}
+{%- assign season_nice = season_date | date: "%-d %B %Y" | upcase -%}
+{%- assign test_nice = test_date | date: "%-d %b" | upcase -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800;900&display=block" rel="stylesheet">
+<style>
+  .f1 { --ink:#000; --paper:#fff; position:relative; width:100%; height:100%; overflow:hidden; background:var(--paper); color:var(--ink);
+        font-family:"Saira Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif; font-weight:800; box-sizing:border-box; }
+  .f1 * { box-sizing:border-box; }
+  .f1 .it { font-style:italic; transform:skewX(-10deg); display:inline-block; }
+  .f1 .num { font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+  /* top band with slanted end and chequered flag */
+  .f1 .band { position:absolute; left:0; top:0; right:0; height:54px; display:flex; align-items:center; }
+  .f1 .band-black { height:100%; background:var(--ink); color:var(--paper); padding:0 46px 0 22px; display:flex; align-items:center; gap:14px;
+        clip-path:polygon(0 0,100% 0,calc(100% - 36px) 100%,0 100%); font-size:30px; letter-spacing:0.04em; white-space:nowrap; }
+  .f1 .band-black .slash { width:6px; height:30px; background:var(--paper); transform:skewX(-20deg); }
+  .f1 .chequer { flex:1; height:100%; margin-left:-30px;
+        background:conic-gradient(var(--ink) 25%, var(--paper) 0 50%, var(--ink) 0 75%, var(--paper) 0) 0 0/27px 27px;
+        clip-path:polygon(36px 0,100% 0,100% 100%,0 100%); }
+  .f1 .speed { position:absolute; height:4px; background:var(--ink); transform:skewX(-30deg); }
+  /* start lights */
+  .f1 .lights { display:flex; gap:12px; }
+  .f1 .light { border:4px solid var(--ink); border-radius:50%; background:var(--paper); }
+  .f1 .light.on { background:var(--ink); box-shadow:inset 0 0 0 5px var(--paper); }
+  .f1 .kicker { font-size:26px; letter-spacing:0.12em; }
+  .f1 .unit { font-size:22px; letter-spacing:0.14em; font-weight:700; }
+  .f1 .meta { font-size:15px; font-weight:600; letter-spacing:0.08em; }
+  /* testing panel */
+  .f1 .panel { border:4px solid var(--ink); border-left-width:14px; display:flex; align-items:center; }
+  .f1 .done { font-size:56px; line-height:1; }
+</style>

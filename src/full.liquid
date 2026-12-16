@@ -1,0 +1,56 @@
+<div class="f1">
+  <div class="band">
+    <div class="band-black"><span class="it">{{ season_label }}</span><span class="slash"></span><span class="it">ROUND 1</span></div>
+    <div class="chequer"></div>
+  </div>
+
+  <div style="position:absolute; left:30px; top:76px; right:30px; display:flex; justify-content:space-between; align-items:center;">
+    <span class="kicker it">{% if s_left > 0 %}LIGHTS OUT IN{% else %}IT'S LIGHTS OUT{% endif %}</span>
+    <div class="lights">{% for i in (1..5) %}<div class="light{% if i <= lit %} on{% endif %}" style="width:34px;height:34px;"></div>{% endfor %}</div>
+  </div>
+
+  {% if s_left > 0 %}
+  <div style="position:absolute; left:24px; top:112px; display:flex; align-items:flex-end; gap:28px;">
+    <div style="display:flex; flex-direction:column; align-items:flex-start;">
+      <span class="num it" style="font-size:200px; line-height:0.82; font-weight:900;">{{ s_days }}</span>
+      <span class="unit">DAYS</span>
+    </div>
+    <div style="display:flex; gap:22px; padding-bottom:4px;">
+      <div style="display:flex; flex-direction:column;">
+        <span class="num it" style="font-size:84px; line-height:0.85;">{{ s_hours | prepend: "0" | slice: -2, 2 }}</span>
+        <span class="unit">HRS</span>
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        <span class="num it" style="font-size:84px; line-height:0.85;">{{ s_mins | prepend: "0" | slice: -2, 2 }}</span>
+        <span class="unit">MIN</span>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div style="position:absolute; left:30px; top:150px;"><span class="done it">SEASON UNDERWAY</span></div>
+  {% endif %}
+
+  <div class="speed" style="left:560px; top:160px; width:200px;"></div>
+  <div class="speed" style="left:600px; top:176px; width:160px;"></div>
+  <div class="speed" style="left:640px; top:192px; width:120px;"></div>
+  <div style="position:absolute; right:30px; top:214px; text-align:right;" class="meta">LIGHTS OUT<br><span style="font-size:24px; font-weight:800;">{{ season_nice }}</span></div>
+
+  <div class="panel" style="position:absolute; left:24px; right:24px; bottom:40px; height:86px; padding:0 22px; justify-content:space-between;">
+    <div style="display:flex; flex-direction:column;">
+      <span class="it" style="font-size:28px; letter-spacing:0.05em;">{{ test_label }}</span>
+      <span class="meta">BEGINS {{ test_nice }}</span>
+    </div>
+    {% if t_left > 0 %}
+    <div style="display:flex; align-items:baseline; gap:10px;">
+      <span class="num it" style="font-size:58px; line-height:1;">{{ t_days }}</span><span class="unit">D</span>
+      <span class="num it" style="font-size:58px; line-height:1;">{{ t_hours | prepend: "0" | slice: -2, 2 }}</span><span class="unit">H</span>
+    </div>
+    {% else %}
+    <span class="it" style="font-size:36px;">ON TRACK</span>
+    {% endif %}
+  </div>
+
+  <div class="meta" style="position:absolute; left:24px; right:24px; bottom:10px; display:flex; justify-content:space-between; font-size:13px;">
+    <span>COUNTDOWN</span><span>UPDATED {{ updated | upcase }}</span>
+  </div>
+</div>

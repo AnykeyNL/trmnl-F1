@@ -1,0 +1,10 @@
+# Local preview with trmnlp (https://github.com/usetrmnl/trmnlp): `trmnlp serve`
+---
+watch:
+  - .trmnlp.yml
+  - src
+custom_fields: {}
+variables:
+  trmnl:
+    user:
+      utc_offset: 3600
