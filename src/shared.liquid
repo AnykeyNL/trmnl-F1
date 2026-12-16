@@ -1,27 +1,24 @@
 {%- comment -%}
-  F1-style season countdown for TRMNL. Everything is worked out in Liquid at render time,
-  so the plugin needs no data feed. Change the two dates below to reuse it next year.
-  Dates are midnight in the time zone set on your TRMNL account.
+  F1 Season Countdown for TRMNL. Everything is worked out in Liquid when the screen renders,
+  so the plugin needs no data source. Dates come from the plugin's form fields and count to
+  midnight in the time zone set on the TRMNL account.
 {%- endcomment -%}
-{%- assign season_date  = "2027-03-06" -%}
-{%- assign season_label = "SEASON 2027" -%}
-{%- assign test_date    = "2027-02-11" -%}
-{%- assign test_label   = "PRE-SEASON TESTING 1" -%}
+{%- assign season_day  = season_start  | default: "2027-03-06" -%}
+{%- assign testing_day = testing_start | default: "2027-02-11" -%}
+{%- assign season_text  = season_name  | default: "2027 Season" -%}
+{%- assign testing_text = testing_name | default: "Pre-season testing" -%}
 
 {%- assign now = trmnl.system.timestamp_utc | plus: 0 -%}
 {%- assign off = trmnl.user.utc_offset | plus: 0 -%}
-{%- assign season_at = season_date | append: "T00:00:00+00:00" | date: "%s" | plus: 0 | minus: off -%}
-{%- assign test_at   = test_date   | append: "T00:00:00+00:00" | date: "%s" | plus: 0 | minus: off -%}
-
-{%- comment -%}
-  Whole calendar days between today (in your account's time zone) and each date.
-  The number only changes at midnight, so the screen stays the same all day.
-{%- endcomment -%}
 {%- assign today = now | plus: off | divided_by: 86400 -%}
-{%- assign s_days = season_at | plus: off | divided_by: 86400 | minus: today -%}
-{%- assign t_days = test_at | plus: off | divided_by: 86400 | minus: today -%}
+{%- assign s_days = season_day  | append: "T00:00:00+00:00" | date: "%s" | plus: 0 | divided_by: 86400 | minus: today -%}
+{%- assign t_days = testing_day | append: "T00:00:00+00:00" | date: "%s" | plus: 0 | divided_by: 86400 | minus: today -%}
 {%- if s_days < 0 -%}{%- assign s_days = 0 -%}{%- endif -%}
 {%- if t_days < 0 -%}{%- assign t_days = 0 -%}{%- endif -%}
+{%- if s_days == 1 -%}{%- assign s_unit = "day to go" -%}{%- else -%}{%- assign s_unit = "days to go" -%}{%- endif -%}
+{%- if t_days == 1 -%}{%- assign t_unit = "day" -%}{%- else -%}{%- assign t_unit = "days" -%}{%- endif -%}
+{%- assign season_nice  = season_day  | date: "%-d %B %Y" -%}
+{%- assign testing_nice = testing_day | date: "%-d %b" -%}
 
 {%- comment -%} Start lights: one more lights up every 20 days; all five in the last 20 days. {%- endcomment -%}
 {%- assign lit = s_days | divided_by: 20 -%}
@@ -29,36 +26,15 @@
 {%- if lit < 1 -%}{%- assign lit = 1 -%}{%- endif -%}
 {%- if lit > 5 -%}{%- assign lit = 5 -%}{%- endif -%}
 
-{%- assign season_nice = season_date | date: "%-d %B %Y" | upcase -%}
-{%- assign test_nice = test_date | date: "%-d %b" | upcase -%}
+{%- capture flag_icon -%}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2h2v20H4z' fill='black'/%3E%3Cpath d='M6 3h15v11H6z' fill='white' stroke='black' stroke-width='1'/%3E%3Cpath d='M6 3h3.75v3.67H6zM13.5 3h3.75v3.67H13.5zM9.75 6.67h3.75v3.67H9.75zM17.25 6.67H21v3.67h-3.75zM6 10.33h3.75V14H6zM13.5 10.33h3.75V14H13.5z' fill='black'/%3E%3C/svg%3E{%- endcapture -%}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800;900&display=block" rel="stylesheet">
 <style>
-  .f1 { --ink:#000; --paper:#fff; position:relative; width:100%; height:100%; overflow:hidden; background:var(--paper); color:var(--ink);
-        font-family:"Saira Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif; font-weight:800; box-sizing:border-box; }
-  .f1 * { box-sizing:border-box; }
-  .f1 .it { font-style:italic; transform:skewX(-10deg); display:inline-block; }
-  .f1 .num { font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
-  /* top band with slanted end and chequered flag */
-  .f1 .band { position:absolute; left:0; top:0; right:0; height:54px; display:flex; align-items:center; }
-  .f1 .band-black { height:100%; background:var(--ink); color:var(--paper); padding:0 46px 0 22px; display:flex; align-items:center; gap:14px;
-        clip-path:polygon(0 0,100% 0,calc(100% - 36px) 100%,0 100%); font-size:30px; letter-spacing:0.04em; white-space:nowrap; }
-  .f1 .band-black .slash { width:6px; height:30px; background:var(--paper); transform:skewX(-20deg); }
-  .f1 .chequer { flex:1; height:100%; margin-left:-30px;
-        background:conic-gradient(var(--ink) 25%, var(--paper) 0 50%, var(--ink) 0 75%, var(--paper) 0) 0 0/27px 27px;
-        clip-path:polygon(36px 0,100% 0,100% 100%,0 100%); }
-  .f1 .speed { position:absolute; height:4px; background:var(--ink); transform:skewX(-30deg); }
-  /* start lights */
-  .f1 .lights { display:flex; gap:12px; }
-  .f1 .light { border:4px solid var(--ink); border-radius:50%; background:var(--paper); }
-  .f1 .light.on { background:var(--ink); box-shadow:inset 0 0 0 5px var(--paper); }
-  .f1 .kicker { font-size:26px; letter-spacing:0.12em; }
-  .f1 .unit { font-size:22px; letter-spacing:0.14em; font-weight:700; }
-  .f1 .meta { font-size:15px; font-weight:600; letter-spacing:0.08em; }
-  /* testing panel */
-  .f1 .panel { border:4px solid var(--ink); border-left-width:14px; display:flex; align-items:center; }
-  .f1 .done { font-size:56px; line-height:1; }
+  .f1-chequer { height: 22px; flex-shrink: 0; background: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0) 0 0 / 22px 22px; }
+  .screen--lg .f1-chequer { height: 30px; background-size: 30px 30px; }
+  .f1-chequer--thin { height: 14px; background-size: 14px 14px; }
+  .screen--lg .f1-chequer--thin { height: 20px; background-size: 20px 20px; }
+  .f1-slant { display: inline-block; transform: skewX(-9deg); }
+  .f1-light { border-radius: 50%; border: 3px solid #000; background: #fff; flex-shrink: 0; }
+  .f1-light--on { background: #000; box-shadow: inset 0 0 0 4px #fff; }
+  .f1-panel { border: 3px solid #000; border-left-width: 12px; }
 </style>
-{%- if s_days == 1 -%}{%- assign s_unit = "DAY TO GO" -%}{%- else -%}{%- assign s_unit = "DAYS TO GO" -%}{%- endif -%}
-{%- if t_days == 1 -%}{%- assign t_unit = "DAY" -%}{%- else -%}{%- assign t_unit = "DAYS" -%}{%- endif -%}

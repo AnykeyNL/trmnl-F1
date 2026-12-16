@@ -3,7 +3,11 @@
 watch:
   - .trmnlp.yml
   - src
-custom_fields: {}
+custom_fields:
+  season_start: '2027-03-06'
+  season_name: 2027 Season
+  testing_start: '2027-02-11'
+  testing_name: Pre-season testing
 variables:
   trmnl:
     user:

@@ -1,49 +1,61 @@
 # F1 Season Countdown for TRMNL
 
-A TRMNL private plugin with a racing-style countdown to the start of the 2027 Formula 1 season
-(6 March 2027), plus a smaller countdown to pre-season testing 1 (11 February 2027).
+A TRMNL plugin that counts the days until the next Formula 1 season starts, with a smaller
+countdown to the first day of pre-season testing. By default the dates are 6 March 2027 and
+11 February 2027, and you can change both in the plugin's settings.
 
-![Full layout](docs/full.png)
+![Full screen on TRMNL OG](docs/full.png)
 
-Everything is calculated in the Liquid template each time TRMNL renders the screen, so there is
-no server, webhook or data feed to run. The five start lights fill in as the season gets closer:
-one more lights up every 20 days, and all five are lit in the final 20 days.
-
-It ships with all four layouts, so it also works inside mashups:
+- **Whole days only.** The count uses calendar days in your account's time zone, so the image
+  changes once a day, just after midnight. That keeps e-paper refreshes to a minimum.
+- **Start lights.** Five lights come on one by one as the season gets closer: one more every
+  20 days, and all five in the final 20 days.
+- **No data source.** Everything is worked out in Liquid when the screen renders. There's no
+  account to connect, no webhook and no server.
+- **Every size.** It has full, half horizontal, half vertical and quadrant layouts, built on
+  the TRMNL Framework, so it adapts to TRMNL OG and TRMNL X, in landscape and portrait.
 
 | Half horizontal | Half vertical | Quadrant |
 |---|---|---|
 | ![](docs/half_horizontal.png) | ![](docs/half_vertical.png) | ![](docs/quadrant.png) |
 
-## Install on your TRMNL
+TRMNL X, landscape and portrait:
 
-**Option A: import the zip (quickest)**
+![TRMNL X landscape](docs/trmnl-x-landscape.png)
+![TRMNL X portrait](docs/trmnl-x-portrait.png)
 
-1. Run `./bin/build-zip` (or download `f1-countdown.zip` from the project files).
-2. On trmnl.com go to **Plugins**, search for **Private Plugin**, and use **Import** to upload the zip.
-3. Open the new *F1 Season Countdown* plugin and press **Save**.
-4. Add it to your device's **Playlist**.
+## Settings
 
-**Option B: paste the markup by hand**
+| Field | Default | What it does |
+|---|---|---|
+| Season start | 2027-03-06 | The big countdown reaches zero at midnight on this day. |
+| Season name | 2027 Season | Shown in the full screen title bar. |
+| Pre-season testing start | 2027-02-11 | The smaller countdown. |
+| Testing label | Pre-season testing | Text above the smaller countdown. |
 
-1. On trmnl.com, add a new **Private Plugin** called *F1 Season Countdown*.
-2. Set the strategy to **Static** (no data source is needed), and set **Remove bleed margin** to Yes.
-3. Save, then click **Edit Markup**. Paste each file from `src/` into the tab with the same name:
-   `shared.liquid` into *Shared*, `full.liquid` into *Full*, and so on.
-4. Add the plugin to your device's **Playlist**.
+## Install it on your own TRMNL
 
-The screen shows whole days only. The number is the count of calendar days left in your
-account's time zone, so the image only changes once a day, just after midnight. That keeps
-e-paper redraws to a minimum.
+1. Run `./bin/build-zip` to create `dist/f1-countdown.zip`.
+2. On trmnl.com, go to **Plugins**, open **Private Plugin** and use **Import** to upload the zip.
+3. Save the plugin, check the dates, and add it to your device's **Playlist**.
 
-## Changing the dates
+## Publish it as a recipe
 
-Edit the four `assign` lines at the top of `src/shared.liquid`. Dates count down to midnight in
-the time zone set on your TRMNL account.
+1. Import the plugin as above and check it looks right in **Edit Markup** on each layout.
+2. On the plugin's settings page, click the icon next to **Publish plugin?**.
+3. Click **Ask trmy** first. It's TRMNL's review bot, and it tests the plugin on TRMNL OG and
+   TRMNL X in landscape and portrait. Fix anything it finds, then submit.
+4. After a person reviews it, the recipe appears on trmnl.com/recipes. Choose **Unlisted**
+   instead if you only want a shareable link.
 
-## Local preview
+The public description is the *About This Plugin* field in `src/settings.yml`.
 
-With [trmnlp](https://github.com/usetrmnl/trmnlp) installed, run `trmnlp serve` in this folder.
+## Layout of this repo
 
-The design is an original racing theme and does not use any official Formula 1 logos or fonts.
-The headline font is Saira Condensed from Google Fonts.
+- `src/` holds the plugin in TRMNL's import format (`settings.yml` plus one Liquid file per
+  layout, with `shared.liquid` prepended to each). It works with
+  [trmnlp](https://github.com/usetrmnl/trmnlp), so `trmnlp serve` gives a live preview.
+- `docs/` holds the preview screenshots.
+
+This is an unofficial fan-made plugin and is not affiliated with Formula 1. It uses no official
+logos or fonts.

@@ -1,39 +1,37 @@
-<div class="f1">
-  <div class="band">
-    <div class="band-black"><span class="it">{{ season_label }}</span><span class="slash"></span><span class="it">ROUND 1</span></div>
-    <div class="chequer"></div>
+<div class="layout layout--col layout--justify-start layout--stretch-x gap--medium">
+  <div class="f1-chequer"></div>
+  <div class="flex flex--row flex--between flex--center-y">
+    <span class="title title--large lg:title--xlarge">{% if s_days > 0 %}Lights out in{% else %}It's lights out{% endif %}</span>
+    <div class="flex flex--row gap--small">{% for i in (1..5) %}<div class="f1-light w--8 h--8 lg:w--12 lg:h--12{% if i <= lit %} f1-light--on{% endif %}"></div>{% endfor %}</div>
   </div>
-
-  <div style="position:absolute; left:30px; top:76px; right:30px; display:flex; justify-content:space-between; align-items:center;">
-    <span class="kicker it">{% if s_days > 0 %}LIGHTS OUT IN{% else %}IT'S LIGHTS OUT{% endif %}</span>
-    <div class="lights">{% for i in (1..5) %}<div class="light{% if i <= lit %} on{% endif %}" style="width:34px;height:34px;"></div>{% endfor %}</div>
-  </div>
-
-  {% if s_days > 0 %}
-  <div style="position:absolute; left:24px; top:116px; display:flex; align-items:flex-end; gap:26px;">
-    <span class="num it" style="font-size:210px; line-height:0.82; font-weight:900;">{{ s_days }}</span>
-    <span class="unit it" style="font-size:40px; letter-spacing:0.08em; font-weight:800; padding-bottom:6px;">{{ s_unit }}</span>
-  </div>
-  {% else %}
-  <div style="position:absolute; left:30px; top:150px;"><span class="done it">SEASON UNDERWAY</span></div>
-  {% endif %}
-
-  <div class="speed" style="left:560px; top:160px; width:200px;"></div>
-  <div class="speed" style="left:600px; top:176px; width:160px;"></div>
-  <div class="speed" style="left:640px; top:192px; width:120px;"></div>
-  <div style="position:absolute; right:30px; top:214px; text-align:right;" class="meta">LIGHTS OUT<br><span style="font-size:24px; font-weight:800;">{{ season_nice }}</span></div>
-
-  <div class="panel" style="position:absolute; left:24px; right:24px; bottom:30px; height:96px; padding:0 22px; justify-content:space-between;">
-    <div style="display:flex; flex-direction:column;">
-      <span class="it" style="font-size:30px; letter-spacing:0.05em;">{{ test_label }}</span>
-      <span class="meta">BEGINS {{ test_nice }}</span>
-    </div>
-    {% if t_days > 0 %}
-    <div style="display:flex; align-items:baseline; gap:12px;">
-      <span class="num it" style="font-size:66px; line-height:1;">{{ t_days }}</span><span class="unit">{{ t_unit }}</span>
+  <div class="flex flex--row portrait:flex--col flex--left flex--bottom gap--large grow">
+    {% if s_days > 0 %}
+    <span class="value value--mega lg:value--peta value--tnums text--bold f1-slant">{{ s_days }}</span>
+    <div class="flex flex--col flex--left gap--xsmall">
+      <span class="title title--xlarge lg:title--xxlarge">{{ s_unit }}</span>
+      <span class="label label--large">{{ season_nice }}</span>
     </div>
     {% else %}
-    <span class="it" style="font-size:36px;">ON TRACK</span>
+    <span class="value value--xlarge lg:value--xxlarge text--bold f1-slant">Season underway</span>
     {% endif %}
   </div>
+  <div class="f1-panel flex flex--row flex--between flex--center-y p--3 lg:p--4">
+    <div class="flex flex--col flex--left">
+      <span class="title lg:title--large">{{ testing_text }}</span>
+      <span class="label">Begins {{ testing_nice }}</span>
+    </div>
+    {% if t_days > 0 %}
+    <div class="flex flex--row flex--bottom gap--small">
+      <span class="value value--xlarge lg:value--xxlarge value--tnums text--bold f1-slant">{{ t_days }}</span>
+      <span class="label label--large">{{ t_unit }}</span>
+    </div>
+    {% else %}
+    <span class="value value--large text--bold f1-slant">On track</span>
+    {% endif %}
+  </div>
+</div>
+<div class="title_bar">
+  <img class="image image--adaptive" src="{{ flag_icon }}">
+  <span class="title">F1 Season Countdown</span>
+  <span class="instance">{{ season_text }}</span>
 </div>

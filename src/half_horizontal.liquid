@@ -1,22 +1,29 @@
-<div class="f1">
-  <div class="band" style="height:40px;">
-    <div class="band-black" style="font-size:22px;"><span class="it">{{ season_label }}</span><span class="slash" style="height:22px;"></span><span class="it">LIGHTS OUT IN</span></div>
-    <div class="chequer" style="background-size:20px 20px;"></div>
+<div class="layout layout--row layout--stretch gap--large">
+  <div class="flex flex--col flex--left flex--center-y grow gap--xsmall">
+    <span class="label">{% if s_days > 0 %}Lights out in{% else %}It's lights out{% endif %}</span>
+    <div class="flex flex--row flex--bottom gap--medium">
+      {% if s_days > 0 %}
+      <span class="value value--xxxlarge lg:value--mega value--tnums text--bold f1-slant">{{ s_days }}</span>
+      <span class="title title--large lg:title--xlarge">{{ s_unit }}</span>
+      {% else %}
+      <span class="value value--large lg:value--xlarge text--bold f1-slant">Season underway</span>
+      {% endif %}
+    </div>
   </div>
-  {% if s_days > 0 %}
-  <div style="position:absolute; left:20px; top:54px; display:flex; align-items:flex-end; gap:16px;">
-    <span class="num it" style="font-size:140px; line-height:0.82; font-weight:900;">{{ s_days }}</span>
-    <span class="unit it" style="font-size:28px; padding-bottom:4px;">{{ s_unit }}</span>
-  </div>
-  {% else %}
-  <div style="position:absolute; left:20px; top:80px;"><span class="done it">SEASON UNDERWAY</span></div>
-  {% endif %}
-  <div style="position:absolute; right:20px; top:54px;" class="lights">{% for i in (1..5) %}<div class="light{% if i <= lit %} on{% endif %}" style="width:24px;height:24px;border-width:3px;"></div>{% endfor %}</div>
-  <div class="panel" style="position:absolute; right:20px; bottom:14px; width:310px; height:100px; padding:6px 14px; flex-direction:column; align-items:flex-start; justify-content:center;">
-    <span class="it" style="font-size:20px;">{{ test_label }}</span>
+  <div class="f1-panel flex flex--col flex--left flex--center-y p--3 lg:p--4 w--64 lg:w--96">
+    <span class="title title--small lg:title">{{ testing_text }}</span>
     {% if t_days > 0 %}
-    <div style="display:flex; align-items:baseline; gap:10px;"><span class="num it" style="font-size:50px; line-height:1;">{{ t_days }}</span><span class="unit">{{ t_unit }}</span></div>
-    {% else %}<span class="it" style="font-size:32px;">ON TRACK</span>{% endif %}
+    <div class="flex flex--row flex--bottom gap--small">
+      <span class="value value--large lg:value--xlarge value--tnums text--bold f1-slant">{{ t_days }}</span>
+      <span class="label">{{ t_unit }}</span>
+    </div>
+    {% else %}
+    <span class="value value--small text--bold f1-slant">On track</span>
+    {% endif %}
   </div>
-  <div class="meta" style="position:absolute; left:20px; bottom:8px; font-size:13px;">{{ season_nice }}</div>
+</div>
+<div class="title_bar">
+  <img class="image image--adaptive" src="{{ flag_icon }}">
+  <span class="title">F1 Season Countdown</span>
+  <span class="instance">{{ season_text }}</span>
 </div>
