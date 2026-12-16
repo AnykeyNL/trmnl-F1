@@ -18,7 +18,7 @@ custom_fields:
   github_url: https://github.com/AnykeyNL/trmnl-F1
   description: |-
     A race-day countdown for Formula 1 fans. The big number shows how many days are left until lights out at the first race weekend of the new season, and a smaller panel counts down to the first day of pre-season testing, so you always know when the cars will be back on track.<br/><br/>
-    The design borrows from the sport itself: a chequered flag across the top, five start lights that come on one by one as the season gets closer (one more every 20 days, all five lit in the final 20 days), and slanted race-number digits. When the date arrives it switches to "Season underway" and "On track".<br/><br/>
+    The design borrows from the sport itself: a black race-style header with a chequered flag, five start lights that come on one by one as the season gets closer (one more every 20 days, all five lit in the final 20 days), and slanted race-number digits. When the date arrives it switches to "Season underway" and "On track".<br/><br/>
     It only counts whole days, worked out from your account's time zone, so the picture changes once a day just after midnight. That keeps e-paper refreshes to a minimum. There is no account to connect and no data source to set up. Pick the dates in the settings below and change them each winter for the next season. Works in full screen and in every mashup size, on TRMNL OG and TRMNL X, in landscape and portrait.<br/><br/>
     This is an unofficial fan-made plugin and is not affiliated with Formula 1. Source and issues: <a href="https://github.com/AnykeyNL/trmnl-F1" class="underline" target="_blank">github.com/AnykeyNL/trmnl-F1</a>
 - keyname: season_start

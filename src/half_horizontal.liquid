@@ -1,7 +1,15 @@
-<div class="layout layout--row layout--stretch gap--large">
+<div class="layout layout--col layout--justify-start layout--stretch-x gap--small">
+  <div class="f1-band">
+    <div class="f1-band__label bg--black">
+      <span class="title lg:title--large text--white text--bold f1-slant">{{ season_text | upcase }}</span>
+      <span class="f1-band__slash"></span>
+      <span class="title lg:title--large text--white text--bold f1-slant">{% if s_days > 0 %}LIGHTS OUT IN{% else %}IT'S LIGHTS OUT{% endif %}</span>
+    </div>
+    <div class="f1-chequer"></div>
+  </div>
+  <div class="flex flex--row flex--stretch grow gap--large">
   <div class="flex flex--col flex--left flex--center-y grow gap--xsmall">
-    <span class="label">{% if s_days > 0 %}Lights out in{% else %}It's lights out{% endif %}</span>
-    <div class="flex flex--row flex--bottom gap--medium">
+        <div class="flex flex--row flex--bottom gap--medium">
       {% if s_days > 0 %}
       <span class="value value--xxxlarge lg:value--mega value--tnums text--bold f1-slant">{{ s_days }}</span>
       <span class="title title--large lg:title--xlarge">{{ s_unit }}</span>
@@ -21,6 +29,7 @@
     <span class="value value--small text--bold f1-slant">On track</span>
     {% endif %}
   </div>
+</div>
 </div>
 <div class="title_bar">
   <img class="image image--adaptive" src="{{ flag_icon }}">

@@ -1,5 +1,12 @@
-<div class="layout layout--col layout--justify-start layout--stretch-x gap--medium">
-  <div class="f1-chequer"></div>
+<div class="layout layout--col layout--justify-start layout--stretch-x gap--small">
+  <div class="f1-band">
+    <div class="f1-band__label bg--black">
+      <span class="title title--large lg:title--xxlarge text--white text--bold f1-slant">{{ season_text | upcase }}</span>
+      <span class="f1-band__slash"></span>
+      <span class="title title--large lg:title--xxlarge text--white text--bold f1-slant">ROUND 1</span>
+    </div>
+    <div class="f1-chequer"></div>
+  </div>
   <div class="flex flex--row flex--between flex--center-y">
     <span class="title title--large lg:title--xlarge">{% if s_days > 0 %}Lights out in{% else %}It's lights out{% endif %}</span>
     <div class="flex flex--row gap--small">{% for i in (1..5) %}<div class="f1-light w--8 h--8 lg:w--12 lg:h--12{% if i <= lit %} f1-light--on{% endif %}"></div>{% endfor %}</div>
