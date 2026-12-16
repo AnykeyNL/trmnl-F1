@@ -32,8 +32,9 @@ It ships with all four layouts, so it also works inside mashups:
    `shared.liquid` into *Shared*, `full.liquid` into *Full*, and so on.
 4. Add the plugin to your device's **Playlist**.
 
-The countdown is only as fresh as the last screen refresh, which is why the screen shows an
-"Updated" time. Days and hours are what matter; minutes are a bonus.
+The screen shows whole days only. The number is the count of calendar days left in your
+account's time zone, so the image only changes once a day, just after midnight. That keeps
+e-paper redraws to a minimum.
 
 ## Changing the dates
 

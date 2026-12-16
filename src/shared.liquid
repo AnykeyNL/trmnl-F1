@@ -13,16 +13,15 @@
 {%- assign season_at = season_date | append: "T00:00:00+00:00" | date: "%s" | plus: 0 | minus: off -%}
 {%- assign test_at   = test_date   | append: "T00:00:00+00:00" | date: "%s" | plus: 0 | minus: off -%}
 
-{%- assign s_left = season_at | minus: now -%}
-{%- if s_left < 0 -%}{%- assign s_left = 0 -%}{%- endif -%}
-{%- assign s_days  = s_left | divided_by: 86400 -%}
-{%- assign s_hours = s_left | modulo: 86400 | divided_by: 3600 -%}
-{%- assign s_mins  = s_left | modulo: 3600 | divided_by: 60 -%}
-
-{%- assign t_left = test_at | minus: now -%}
-{%- if t_left < 0 -%}{%- assign t_left = 0 -%}{%- endif -%}
-{%- assign t_days  = t_left | divided_by: 86400 -%}
-{%- assign t_hours = t_left | modulo: 86400 | divided_by: 3600 -%}
+{%- comment -%}
+  Whole calendar days between today (in your account's time zone) and each date.
+  The number only changes at midnight, so the screen stays the same all day.
+{%- endcomment -%}
+{%- assign today = now | plus: off | divided_by: 86400 -%}
+{%- assign s_days = season_at | plus: off | divided_by: 86400 | minus: today -%}
+{%- assign t_days = test_at | plus: off | divided_by: 86400 | minus: today -%}
+{%- if s_days < 0 -%}{%- assign s_days = 0 -%}{%- endif -%}
+{%- if t_days < 0 -%}{%- assign t_days = 0 -%}{%- endif -%}
 
 {%- comment -%} Start lights: one more lights up every 20 days; all five in the last 20 days. {%- endcomment -%}
 {%- assign lit = s_days | divided_by: 20 -%}
@@ -30,8 +29,6 @@
 {%- if lit < 1 -%}{%- assign lit = 1 -%}{%- endif -%}
 {%- if lit > 5 -%}{%- assign lit = 5 -%}{%- endif -%}
 
-{%- assign local_now = now | plus: off -%}
-{%- assign updated = local_now | date: "%-d %b %H:%M" -%}
 {%- assign season_nice = season_date | date: "%-d %B %Y" | upcase -%}
 {%- assign test_nice = test_date | date: "%-d %b" | upcase -%}
 
@@ -63,3 +60,5 @@
   .f1 .panel { border:4px solid var(--ink); border-left-width:14px; display:flex; align-items:center; }
   .f1 .done { font-size:56px; line-height:1; }
 </style>
+{%- if s_days == 1 -%}{%- assign s_unit = "DAY TO GO" -%}{%- else -%}{%- assign s_unit = "DAYS TO GO" -%}{%- endif -%}
+{%- if t_days == 1 -%}{%- assign t_unit = "DAY" -%}{%- else -%}{%- assign t_unit = "DAYS" -%}{%- endif -%}

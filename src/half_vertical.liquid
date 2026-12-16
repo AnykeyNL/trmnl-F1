@@ -3,23 +3,21 @@
     <div class="band-black" style="font-size:24px;"><span class="it">{{ season_label }}</span></div>
     <div class="chequer" style="background-size:22px 22px;"></div>
   </div>
-  <div style="position:absolute; left:20px; right:20px; top:62px; display:flex; justify-content:space-between; align-items:center;">
-    <span class="kicker it" style="font-size:22px;">LIGHTS OUT IN</span>
-  </div>
+  <div style="position:absolute; left:20px; top:62px;"><span class="kicker it" style="font-size:22px;">LIGHTS OUT IN</span></div>
   <div class="lights" style="position:absolute; left:20px; top:96px;">{% for i in (1..5) %}<div class="light{% if i <= lit %} on{% endif %}" style="width:30px;height:30px;"></div>{% endfor %}</div>
-  {% if s_left > 0 %}
-  <div style="position:absolute; left:16px; top:140px; display:flex; flex-direction:column;">
-    <span class="num it" style="font-size:150px; line-height:0.85; font-weight:900;">{{ s_days }}</span>
-    <span class="unit">DAYS &nbsp;<span class="num it" style="font-size:34px; letter-spacing:0;">{{ s_hours | prepend: "0" | slice: -2, 2 }}:{{ s_mins | prepend: "0" | slice: -2, 2 }}</span></span>
+  {% if s_days > 0 %}
+  <div style="position:absolute; left:16px; top:144px; display:flex; flex-direction:column;">
+    <span class="num it" style="font-size:160px; line-height:0.85; font-weight:900;">{{ s_days }}</span>
+    <span class="unit it" style="font-size:28px;">{{ s_unit }}</span>
   </div>
   {% else %}
   <div style="position:absolute; left:20px; top:150px;"><span class="done it" style="font-size:48px;">SEASON<br>UNDERWAY</span></div>
   {% endif %}
-  <div class="meta" style="position:absolute; left:20px; top:328px;">{{ season_nice }}</div>
+  <div class="meta" style="position:absolute; left:20px; top:332px;">{{ season_nice }}</div>
   <div class="panel" style="position:absolute; left:16px; right:16px; bottom:16px; height:104px; padding:6px 14px; flex-direction:column; align-items:flex-start; justify-content:center;">
     <span class="it" style="font-size:20px;">{{ test_label }}</span>
-    {% if t_left > 0 %}
-    <div style="display:flex; align-items:baseline; gap:8px;"><span class="num it" style="font-size:48px; line-height:1;">{{ t_days }}</span><span class="unit">D</span><span class="num it" style="font-size:48px; line-height:1;">{{ t_hours | prepend: "0" | slice: -2, 2 }}</span><span class="unit">H</span></div>
+    {% if t_days > 0 %}
+    <div style="display:flex; align-items:baseline; gap:10px;"><span class="num it" style="font-size:50px; line-height:1;">{{ t_days }}</span><span class="unit">{{ t_unit }}</span></div>
     {% else %}<span class="it" style="font-size:32px;">ON TRACK</span>{% endif %}
   </div>
 </div>
